@@ -1,26 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg:#F4F5F7; --surface:#FFFFFF; --header:#141C2E;
+  --text:#0F1623; --text2:#4B5563; --text3:#9CA3AF;
+  --border:#E2E4E9; --border2:#CBD0DA;
+  --green:#15803D; --green-bg:#DCFCE7; --green-t:#14532D;
+  --amber:#B45309; --amber-bg:#FEF3C7; --amber-t:#78350F;
+  --red:#B91C1C; --red-bg:#FEE2E2; --red-t:#7F1D1D;
+  --blue:#1D4ED8; --blue-bg:#EFF6FF; --blue-t:#1E3A8A;
+  --blue-mid:#2563EB; --blue-focus:#93C5FD;
+  --model-bg:#0B0F1C;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*{box-sizing:border-box;}
+html,body,#__next{height:100%;margin:0;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── Scrollbar — hidden but still scrollable ── */
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* ── Focus visible ring for keyboard users ── */
+:focus-visible {
+  outline: 2px solid var(--blue-mid);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Keyframe Animations ── */
+@keyframes pulse-red{
+  0%,100%{opacity:1;box-shadow:0 0 6px #B91C1C;}
+  50%{opacity:0.35;box-shadow:0 0 2px #B91C1C;}
+}
+@keyframes pulse-amber{0%,100%{opacity:1;}50%{opacity:0.5;}}
+@keyframes tdot{
+  0%,80%,100%{transform:scale(0.7);opacity:0.4;}
+  40%{transform:scale(1.1);opacity:1;}
+}
+@keyframes panel-in{
+  from{opacity:0;transform:translateX(14px);}
+  to{opacity:1;transform:translateX(0);}
+}
+@keyframes msg-in{
+  from{opacity:0;transform:translateY(5px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes banner-in{
+  from{opacity:0;transform:translateY(-100%);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes fade-in{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+@keyframes dropdown-in{
+  from{opacity:0;transform:translateY(-6px) scale(0.97);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+.dot-red{animation:pulse-red 1.5s ease-in-out infinite;}
+.dot-amber{animation:pulse-amber 2s ease-in-out infinite;}
+.panel-in{animation:panel-in 0.22s ease forwards;}
+.msg-in{animation:msg-in 0.18s ease forwards;}
+.banner-in{animation:banner-in 0.3s ease forwards;}
+.fade-in{animation:fade-in 0.15s ease forwards;}
+.dropdown-in{animation:dropdown-in 0.18s ease forwards;}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Responsive: grid layouts handled by inline styles via useWindowWidth ── */
+/* These are fallback-only media queries for SSR/flash prevention */
+@media (max-width: 768px) {
+  .metrics-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .trends-grid  { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 480px) {
+  .metrics-grid { grid-template-columns: repeat(2, 1fr) !important; }
 }
